@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>AMIGUITAS</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      body {
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #fffde7 0%, #ffe0b2 100%);
+      }
+
+      .container {
+        width: 340px;
+        text-align: center;
+        padding: 32px 20px 28px 20px;
+        background-color: #fff;
+        border-radius: 24px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+        position: relative;
+      }
+
+      .snoopy-img {
+        width: 110px;
+        margin-bottom: 10px;
+        margin-top: -10px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 16px;
+        object-fit: cover;
+        box-shadow: 0 2px 12px #ffd54f44;
+      }
+
+      .container h2 {
+        font-size: 1.35rem;
+        color: #f57c00;
+        margin-bottom: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .input-display {
+        text-align: center;
+        font-size: 2.1rem;
+        letter-spacing: 10px;
+        margin: 18px 0 18px 0;
+        color: #fbc02d;
+        font-weight: 600;
+        background: #fffde7;
+        border-radius: 10px;
+        padding: 8px 0;
+        border: 2px solid #ffe082;
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+        display: none;
+      }
+
+      .password-input {
+        width: 80%;
+        font-size: 1.3rem;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 2px solid #ffe082;
+        background: #fffde7;
+        color: #f57c00;
+        text-align: center;
+        margin-bottom: 18px;
+        outline: none;
+        transition: border 0.2s;
+      }
+      .password-input:focus {
+        border: 2px solid #fbc02d;
+      }
+
+      .footer {
+        margin-top: 18px;
+        font-size: 0.95rem;
+        color: #bdbdbd;
+        letter-spacing: 0.2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Video en vez de imagen -->
+      <video class="snoopy-img" src="amigass.mp4" autoplay loop playsinline controls></video>
+      <h2>
+        <span style="font-size:1.1em;">Que te gusta mas?</span>
+      </h2>
+      <input
+        type="password"
+        id="passwordInput"
+        class="password-input"
+        placeholder="Contraseña"
+        autocomplete="off"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        inputmode="text"
+      />
+      <div class="footer">
+        <span>Por ser muy buenas amiguitas :)</span>
+      </div>
+    </div>
+
+    <script>
+      const correctPassword = "alcohol";
+      const passwordInput = document.getElementById("passwordInput");
+
+      passwordInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          checkPassword();
+        }
+      });
+
+      passwordInput.addEventListener("input", function () {
+        if (passwordInput.value.length >= correctPassword.length) {
+          checkPassword();
+        }
+      });
+
+      function checkPassword() {
+        if (passwordInput.value.toLowerCase() === correctPassword) {
+          window.location.href = "flower.html";
+        } else if (passwordInput.value.length >= correctPassword.length) {
+          alert("Contraseña incorrecta, intenta de nuevo");
+          passwordInput.value = "";
+        }
+      }
+
+      // Para mejor experiencia en móviles, enfoca el input al cargar
+      window.onload = () => passwordInput.focus();
+    </script>
+  </body>
+</html>
